@@ -1,0 +1,64 @@
+:root{--hijau:#4f6b4a;--mawar:#a94f68;--tinta:#3c3a35;--krem:#f8f5ee;--w:min(100vw,480px)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-snap-type:y proximity}
+body{background:#e9e6dc;color:var(--tinta);font:500 17px/1.55 'Cormorant Garamond',Georgia,serif;text-align:center}
+body.lock{overflow:hidden;height:100vh}
+h1,h2,h3{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.3;color:var(--mawar)}
+h1{font-size:3rem}h2{font-size:2.5rem;color:var(--hijau);margin-bottom:12px}h3{font-size:2.2rem}
+p{margin:6px 0}
+.arab{font:1.8rem/2 'Amiri',serif;color:var(--hijau)}
+/* bingkai: sudut tetap utuh, hanya garis tengah yang memanjang */
+#bingkai,#kelopak{position:fixed;top:0;bottom:0;left:0;right:0;width:var(--w);margin:auto;pointer-events:none}
+#bingkai{z-index:0;background:var(--krem);border-style:solid;border-width:calc(var(--w)*478/736) 0 calc(var(--w)*620/736);border-image:url(img/isi.jpg) 478 0 620 0 fill stretch;animation:napas 14s ease-in-out infinite alternate}
+#kelopak{z-index:2;overflow:hidden}
+#kelopak i{position:absolute;top:-20px;width:11px;height:14px;border-radius:80% 0 80% 50%;background:#e9a9b8;opacity:.7;animation:gugur linear infinite}
+main{position:relative;z-index:1;width:var(--w);margin:auto}
+section{min-height:100vh;min-height:max(100svh,calc(var(--w)*1.5));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 16% calc(var(--w)*.4);scroll-snap-align:start}
+#s1{font-size:.95rem}
+.r{opacity:0;transform:translateY(34px);transition:opacity 1.5s ease,transform 1.5s ease}
+.r.in{opacity:1;transform:none}
+.nama{display:inline-block;animation:melayang 6s ease-in-out infinite}
+.arch{width:190px;height:260px;flex:none;border:2px solid var(--hijau);border-radius:999px 999px 8px 8px;padding:7px;margin-bottom:10px}
+.arch div{position:relative;height:100%;border-radius:999px 999px 4px 4px;overflow:hidden;background:#e6eadf;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.count{display:flex;gap:7px}
+.count div{width:62px;padding:20px 0 8px;border:1px solid var(--hijau);border-radius:99px 99px 6px 6px;background:#fffc;font-size:.95rem}
+.count b{display:block;font-size:1.7rem;color:var(--mawar)}
+button,.btn{font:700 1.05rem 'Cormorant Garamond',serif;background:var(--hijau);color:#fff;border:0;border-radius:99px;padding:11px 26px;cursor:pointer;text-decoration:none;display:inline-block;margin-top:14px}
+:focus-visible{outline:2px solid var(--mawar);outline-offset:3px}
+.qr{position:relative;flex:none;width:180px;height:180px;border:2px dashed var(--hijau);background:#fff;margin:10px 0}
+.qr img{position:absolute;inset:8px;width:160px;height:160px;object-fit:contain}
+form{width:100%;text-align:left}
+label{display:block;margin-top:6px}
+input,select,textarea{width:100%;font:500 16px 'Cormorant Garamond',serif;padding:8px 10px;border-radius:8px;border:1px solid #4f6b4a77;background:#fffe;color:var(--tinta)}
+form button{width:100%}
+#status{text-align:center;min-height:1.6em}
+#list{width:100%;max-height:44vh;overflow-y:auto;text-align:left;list-style:none}
+#list li{background:#fffd;border:1px solid #4f6b4a44;border-radius:10px;padding:10px 12px;margin-top:8px;overflow-wrap:anywhere}
+#list small{color:var(--mawar);margin-left:8px}
+/* cover */
+#cover{position:fixed;inset:0;z-index:20;width:var(--w);margin:auto;overflow:hidden;background:#fff;transition:opacity 2s ease,transform 2s ease}
+#cover.open{opacity:0;transform:scale(1.15);pointer-events:none}
+.panggung{position:absolute;left:50%;top:50%;width:max(var(--w),56.25vh);aspect-ratio:9/16;transform:translate(-50%,-50%);animation:kamera 16s ease-in-out infinite alternate}
+.panggung img{position:absolute;display:block}
+.latar{inset:0;width:100%;height:100%}
+.ayun{animation:ayun var(--d) ease-in-out var(--w) infinite}
+.angsa{animation-name:angsa}
+.ct{position:absolute;left:0;right:0;top:17%;display:flex;flex-direction:column;align-items:center;padding:0 18%;text-shadow:0 0 8px #fff,0 0 14px #fff}
+.ct h1{font-size:2.9rem;margin:4px 0 8px}
+.ct button{text-shadow:none;box-shadow:0 4px 14px #0004}
+#music{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;width:48px;height:48px;padding:0;box-shadow:0 4px 12px #0005}
+[hidden]{display:none!important}
+@keyframes ayun{0%,100%{rotate:calc(var(--a)*-1)}50%{rotate:var(--a)}}
+@keyframes angsa{0%,100%{rotate:calc(var(--a)*-1);translate:-3px 0}50%{rotate:var(--a);translate:4px -4px}}
+@keyframes kamera{from{scale:1}to{scale:1.05}}
+@keyframes napas{to{scale:1.02}}
+@keyframes melayang{0%,100%{translate:0 -4px;rotate:-1deg}50%{translate:0 5px;rotate:1deg}}
+@keyframes gugur{to{translate:60px 105vh;rotate:420deg}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.r,#cover{transition-duration:.01s}}
+
+/* kotak teks */
+section{padding-left:11%;padding-right:11%}
+.kartu,.ct{background:rgba(255,255,255,.84);border:1px solid rgba(79,107,74,.3);border-radius:22px;box-shadow:0 8px 28px rgba(60,58,53,.12)}
+.kartu{width:100%;display:flex;flex-direction:column;align-items:center;padding:22px 18px}
+.ct{left:13%;right:13%;top:16%;padding:20px 16px;text-shadow:none}
